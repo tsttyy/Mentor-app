@@ -111,3 +111,4 @@ class BranchSelectionScreen extends StatelessWidget {
     );
   }
 }
+
