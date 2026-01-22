@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "3964468085",
+    "project_id": "mentor-caeff",
+    "storage_bucket": "mentor-caeff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:3964468085:android:10bb9e7ba65aca9cd7313c",
+        "android_client_info": {
+          "package_name": "com.example.mentor_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "3964468085-1lons2111kj153ejfhb5e124381qofrg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaFHHt3BHHpozA3cxqPlkCVDjimhDKt0Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "3964468085-1lons2111kj153ejfhb5e124381qofrg.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "3964468085-9ls53oeug7msq4u5vie4io39edafg0ut.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mentorApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
