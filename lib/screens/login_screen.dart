@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:animated_background/animated_background.dart';
-import 'education_level_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -9,182 +8,233 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen>
-    with TickerProviderStateMixin {
-  final _formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  bool isLoading = false;
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+  bool _showPassword = false;
+  bool _loading = false;
+
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  void _showMsg(String msg, {Color color = Colors.red}) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(msg), backgroundColor: color));
+  }
+
+  Future<void> _handleLogin() async {
+    final email = _email.text.trim();
+    final pass = _password.text.trim();
+
+    if (email.isEmpty || pass.isEmpty) {
+      _showMsg("Please enter email and password");
+      return;
+    }
+    if (!email.contains("@")) {
+      _showMsg("Please enter a valid email");
+      return;
+    }
+    if (pass.length < 8) {
+      _showMsg("Password must be at least 8 characters");
+      return;
+    }
+
+    setState(() => _loading = true);
+    try {
+      await _auth.signInWithEmailAndPassword(email: email, password: pass);
+
+      _showMsg("Login successful", color: Colors.green);
+      Navigator.pushReplacementNamed(context, '/educationLevel');
+    } on FirebaseAuthException catch (e) {
+      String msg = "Login failed";
+      if (e.code == 'user-not-found') {
+        msg = "No user found for that email.";
+      } else if (e.code == 'wrong-password') {
+        msg = "Wrong password.";
+      } else if (e.message != null) {
+        msg = e.message!;
+      }
+      _showMsg(msg);
+    } catch (e) {
+      _showMsg("Unexpected error: $e");
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final width = MediaQuery.of(context).size.width;
+    final cardWidth = width > 400 ? 340.0 : width * 0.85; // smaller card
 
     return Scaffold(
-      body: Stack(
-        children: [
-          /// 🌌 Animated particle background
-          AnimatedBackground(
-            behaviour: RandomParticleBehaviour(
-              options: ParticleOptions(
-                baseColor: Colors.lightBlueAccent,
-                spawnMinSpeed: 30,
-                spawnMaxSpeed: 80,
-                spawnMinRadius: 4,
-                spawnMaxRadius: 14,
-                particleCount: 80,
-                minOpacity: 0.25,
-                maxOpacity: 0.8,
+      backgroundColor: const Color(0xFF7148E8),
+      body: Center(
+        child: SingleChildScrollView(
+          child: SizedBox(
+            width: cardWidth,
+            child: Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
-            ),
-            vsync: this,
-            child: Container(),
-          ),
-
-          /// 🌀 Parallax gradient layer
-          Positioned.fill(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF001F3F), Color(0xFF005082)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+              elevation: 6,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
                 ),
-              ),
-            ),
-          ),
-
-          /// 💎 3D abstract shapes
-          Positioned.fill(
-            child: CustomPaint(painter: _GeometricShapePainter()),
-          ),
-
-          /// 💻 Login box
-          Center(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 800),
-              curve: Curves.easeOutBack,
-              padding: const EdgeInsets.all(24),
-              width: size.width * 0.85,
-              constraints: const BoxConstraints(maxWidth: 360),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(25),
-                border: Border.all(color: Colors.white.withOpacity(0.2)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Form(
-                key: _formKey,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text(
-                      "Welcome Back 👋",
+                      "Login",
                       style: TextStyle(
-                        fontSize: 26,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 15),
-                    _buildTextField(emailController, "Email", false),
-                    const SizedBox(height: 15),
-                    _buildTextField(passwordController, "Password", true),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueAccent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        minimumSize: const Size(double.infinity, 48),
-                      ),
-                      onPressed: isLoading
-                          ? null
-                          : () async {
-                              if (_formKey.currentState!.validate()) {
-                                setState(() => isLoading = true);
-                                await Future.delayed(
-                                  const Duration(seconds: 2),
-                                );
-                                setState(() => isLoading = false);
+                    const SizedBox(height: 14),
 
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) =>
-                                        const EducationLevelScreen(),
-                                  ),
-                                );
-                              }
-                            },
-                      child: isLoading
-                          ? const CircularProgressIndicator(color: Colors.white)
-                          : const Text("Login", style: TextStyle(fontSize: 18)),
+                    // Email
+                    TextField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 10,
+                        ),
+                        prefixIcon: const Icon(Icons.email_outlined, size: 20),
+                        hintText: "Email",
+                        hintStyle: const TextStyle(fontSize: 14),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Password
+                    TextField(
+                      controller: _password,
+                      obscureText: !_showPassword,
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 10,
+                        ),
+                        prefixIcon: const Icon(Icons.lock_outline, size: 20),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _showPassword
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            size: 18,
+                          ),
+                          onPressed: () {
+                            setState(() => _showPassword = !_showPassword);
+                          },
+                        ),
+                        hintText: "Password (8+ chars)",
+                        hintStyle: const TextStyle(fontSize: 14),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      style: const TextStyle(fontSize: 14),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          minimumSize: const Size(0, 24),
+                        ),
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/forgotPassword');
+                        },
+                        child: const Text(
+                          "Forgot?",
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    // Login button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _loading ? null : _handleLogin,
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: _loading
+                            ? const SizedBox(
+                                height: 18,
+                                width: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text(
+                                "Login",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // Signup link
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          "New user? ",
+                          style: TextStyle(fontSize: 13),
+                        ),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            minimumSize: const Size(0, 24),
+                          ),
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/signup');
+                          },
+                          child: const Text(
+                            "Sign up",
+                            style: TextStyle(fontSize: 13),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
-
-  Widget _buildTextField(
-    TextEditingController controller,
-    String label,
-    bool obscure,
-  ) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscure,
-      style: const TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: const TextStyle(color: Colors.white70),
-        filled: true,
-        fillColor: Colors.white.withOpacity(0.1),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
-      ),
-      validator: (value) => value!.isEmpty ? 'Enter your $label' : null,
-    );
-  }
-}
-
-/// 🎨 Painter for 3D abstract shapes
-class _GeometricShapePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint1 = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.2)
-      ..style = PaintingStyle.fill;
-    final paint2 = Paint()
-      ..color = Colors.purpleAccent.withOpacity(0.25)
-      ..style = PaintingStyle.fill;
-    final paint3 = Paint()
-      ..color = Colors.pinkAccent.withOpacity(0.2)
-      ..style = PaintingStyle.fill;
-
-    canvas.drawCircle(Offset(size.width * 0.3, size.height * 0.4), 40, paint1);
-    canvas.drawRect(
-      Rect.fromCenter(
-        center: Offset(size.width * 0.7, size.height * 0.6),
-        width: 90,
-        height: 90,
-      ),
-      paint2,
-    );
-    canvas.drawCircle(Offset(size.width * 0.5, size.height * 0.8), 60, paint3);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

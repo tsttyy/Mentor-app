@@ -21,7 +21,9 @@ class BackgroundWrapper extends StatelessWidget {
             child: AnimatedBackground(
               behaviour: RandomParticleBehaviour(
                 options: ParticleOptions(
-                  baseColor: isChat ? Colors.deepPurple : Colors.blue,
+                  baseColor: isChat
+                      ? const Color.fromARGB(255, 58, 183, 110)
+                      : Colors.blue,
                   spawnOpacity: 0.4,
                   opacityChangeRate: 0.25,
                   minOpacity: 0.1,
