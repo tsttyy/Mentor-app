@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'branch_selection_screen.dart';
+import 'package:mentor_app/screens/branch_selection_screen.dart';
+
 import 'subject_roadmap_screen.dart';
 
 class HomeScreen extends StatefulWidget {
