@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mentor App - GeeksforGeeks-like Learning Platform
 
 A production-grade Flutter application for a comprehensive learning platform featuring articles, coding practice, mentorship, rankings, and AI assistance. Built with clean architecture, Firebase backend, and designed to scale to 100K+ users.
@@ -234,3 +235,7 @@ Built as a production-grade learning platform transformation project.
 ---
 
 **Note**: This is a production-grade architecture designed for scale. Refer to the documentation for detailed implementation guidelines.
+=======
+# Mentor-app
+Mentor app
+>>>>>>> b958e338423376e67bc0f4b9ce698044d62487f9
