@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 
 class CourseSelectionScreen extends StatelessWidget {
   final String level;
-  const CourseSelectionScreen({Key? key, required this.level})
-    : super(key: key);
+  const CourseSelectionScreen({super.key, required this.level});
 
   List<String> getCourses() {
     if (level == 'School') {

@@ -5,7 +5,7 @@ import '../services/ai_service.dart';
 class AIChatScreen extends StatefulWidget {
   final String? initialTopic; // e.g. subject name
 
-  const AIChatScreen({Key? key, this.initialTopic}) : super(key: key);
+  const AIChatScreen({super.key, this.initialTopic});
 
   @override
   State<AIChatScreen> createState() => _AIChatScreenState();

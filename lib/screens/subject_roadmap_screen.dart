@@ -10,10 +10,10 @@ class SubjectRoadmapScreen extends StatefulWidget {
   final String branch;
 
   const SubjectRoadmapScreen({
-    Key? key,
+    super.key,
     required this.course,
     required this.branch,
-  }) : super(key: key);
+  });
 
   @override
   State<SubjectRoadmapScreen> createState() => _SubjectRoadmapScreenState();
@@ -99,8 +99,8 @@ class _SubjectRoadmapScreenState extends State<SubjectRoadmapScreen> {
     await prefs.setStringList(_prefsKeyProgress(), progressList);
   }
 
-  String _prefsKeyFavorites() => 'fav_${_roadmapDocId}';
-  String _prefsKeyProgress() => 'prog_${_roadmapDocId}';
+  String _prefsKeyFavorites() => 'fav_$_roadmapDocId';
+  String _prefsKeyProgress() => 'prog_$_roadmapDocId';
 
   Future<void> _mergeFirestoreData() async {
     try {
@@ -1188,7 +1188,7 @@ class _SubjectRoadmapScreenState extends State<SubjectRoadmapScreen> {
                               }
                             : null,
                       );
-                    }).toList(),
+                    }),
                     const SizedBox(height: 8),
                     const Text(
                       'Progress',

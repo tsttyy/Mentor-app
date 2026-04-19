@@ -16,7 +16,7 @@ class PdfReportService {
 }
 
 class WeeklyReportScreen extends StatefulWidget {
-  const WeeklyReportScreen({Key? key}) : super(key: key);
+  const WeeklyReportScreen({super.key});
 
   @override
   State<WeeklyReportScreen> createState() => _WeeklyReportScreenState();

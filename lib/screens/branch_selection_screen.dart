@@ -7,10 +7,10 @@ class BranchSelectionScreen extends StatelessWidget {
   final String course;
 
   const BranchSelectionScreen({
-    Key? key,
+    super.key,
     required this.level,
     required this.course,
-  }) : super(key: key);
+  });
 
   /// Branches / sections based on level + course
   List<String> getBranches() {

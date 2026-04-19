@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class SchoolClassScreen extends StatefulWidget {
   // Expects 'board' in arguments or via constructor
   final String board;
-  const SchoolClassScreen({Key? key, required this.board}) : super(key: key);
+  const SchoolClassScreen({super.key, required this.board});
 
   // If you prefer to create via route where args are passed via ModalRoute,
   // main.dart already handles that if route '/schoolClass' returns this widget.

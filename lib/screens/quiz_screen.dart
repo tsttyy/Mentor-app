@@ -7,10 +7,10 @@ class QuizScreen extends StatefulWidget {
   final String subjectName;
 
   const QuizScreen({
-    Key? key,
+    super.key,
     required this.roadmapId,
     required this.subjectName,
-  }) : super(key: key);
+  });
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();

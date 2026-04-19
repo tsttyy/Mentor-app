@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 class SubjectRoadmapScreen extends StatelessWidget {
   final String branch;
-  const SubjectRoadmapScreen({Key? key, required this.branch})
-    : super(key: key);
+  const SubjectRoadmapScreen({super.key, required this.branch});
 
   Map<String, List<Map<String, String>>> getSubjects() {
     return {

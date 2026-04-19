@@ -8,11 +8,11 @@ class CareerGuidanceScreen extends StatefulWidget {
   final String branch;
 
   const CareerGuidanceScreen({
-    Key? key,
+    super.key,
     required this.level,
     required this.course,
     required this.branch,
-  }) : super(key: key);
+  });
 
   @override
   State<CareerGuidanceScreen> createState() => _CareerGuidanceScreenState();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/stats_service.dart';
 
 class BadgesScreen extends StatefulWidget {
-  const BadgesScreen({Key? key}) : super(key: key);
+  const BadgesScreen({super.key});
 
   @override
   State<BadgesScreen> createState() => _BadgesScreenState();

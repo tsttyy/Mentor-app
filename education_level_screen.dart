@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class EducationLevelScreen extends StatelessWidget {
-  const EducationLevelScreen({Key? key}) : super(key: key);
+  const EducationLevelScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

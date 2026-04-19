@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class UGCoursesScreen extends StatelessWidget {
-  const UGCoursesScreen({Key? key}) : super(key: key);
+  const UGCoursesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

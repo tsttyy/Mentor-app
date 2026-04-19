@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import '../error/exceptions.dart';
 import '../error/failures.dart';
 
@@ -73,7 +72,9 @@ class ErrorHandler {
       case 'operation-not-allowed':
         return PermissionFailure('Operation not allowed');
       default:
-        return AuthenticationFailure(exception.message ?? 'Authentication failed');
+        return AuthenticationFailure(
+          exception.message ?? 'Authentication failed',
+        );
     }
   }
 

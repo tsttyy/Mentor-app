@@ -3,8 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CourseSelectionScreen extends StatelessWidget {
   final String level;
-  const CourseSelectionScreen({Key? key, required this.level})
-    : super(key: key);
+  const CourseSelectionScreen({super.key, required this.level});
 
   // Save the chosen level+course to Firestore
   Future<void> _saveCourseSelection(String level, String course) async {
